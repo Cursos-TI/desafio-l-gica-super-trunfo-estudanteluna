@@ -1,43 +1,62 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
-// Desafio Super Trunfo - Países
-// Tema 2 - Comparação das Cartas
-// Este código inicial serve como base para o desenvolvimento do sistema de comparação de cartas de cidades. 
-// Siga os comentários para implementar cada parte do desafio.
+int main(){
+    int numeroJogador, numeroComputador, resultado;
+    char tipoComparacao;
 
-int main() {
-    // Definição das variáveis para armazenar as propriedades das cidades
-    // Você pode utilizar o código do primeiro desafio
+    //Gerar numero aleatorio
+    srand(time(0));
+    numeroComputador = rand() %100 + 1; //Número entre 1 e 100
 
+    //Inicio o jogo
+    printf("Bem-vindo ao jogo Maior, Menor ou Igual\n");
+    printf("Voce deve escolher u numero e o tipo de comparacao.\n");
+    printf("M. Maior\n");
+    printf("N. Menor\n");
+    printf("I. Igual\n");
+
+    printf("Escolha a comparacao: ");
+    scanf("%c", &tipoComparacao);
+
+    printf("Digite seu numero (entre 1 e 100): ");
+    scanf("%d", &numeroJogador);
+
+    //Exibir numero do computador
+    printf("O número do computador é: %d\n", numeroComputador);
+
+    switch (tipoComparacao)
+    {
+    case 'M':
+    case 'm':
+        printf("Voce escolheu a opcao maior!\n");
+        resultado = numeroJogador > numeroComputador ? 1 : 0;
+        break;
     
-    // Cadastro das Cartas:
-    // Implemente a lógica para solicitar ao usuário que insira os dados das cidades
-    // utilizando a função scanf para capturar as entradas.
-    // utilize o código do primeiro desafio
+    case 'N':
+    case 'n':
+        printf("Voce escolheu a opcao menor!\n");
+        resultado = numeroJogador < numeroComputador ? 1 : 0;
+        break;
 
-    // Exemplo:
-    // printf("Digite o código da cidade: ");
-    // scanf("%s", codigo);
-    // 
-    // (Repita para cada propriedade)
+    case 'I':
+    case 'i':
+        printf("Voce escolheu a opcao igual!\n");
+        resultado = numeroJogador == numeroComputador ? 1 : 0;
+        break;
 
-    // Comparação de Cartas:
-    // Desenvolva a lógica de comparação entre duas cartas.
-    // Utilize estruturas de decisão como if, if-else para comparar atributos como população, área, PIB, etc.
+    default:
+        printf("Opcao do jogo invalida!");
+        break;
+    }
 
-    // Exemplo:
-    // if (populacaoA > populacaoB) {
-    //     printf("Cidade 1 tem maior população.\n");
-    // } else {
-    //     printf("Cidade 2 tem maior população.\n");
-    // }
+    printf("O numero do computador e: %d e do jogador e: %d\n", numeroComputador, numeroJogador);
 
-    // Exibição dos Resultados:
-    // Após realizar as comparações, exiba os resultados para o usuário.
-    // Certifique-se de que o sistema mostre claramente qual carta venceu e com base em qual atributo.
-
-    // Exemplo:
-    // printf("A cidade vencedora é: %s\n", cidadeVencedora);
-
-    return 0;
+    if(resultado == 1){
+        printf("Parabens! Voce venceu!\n");
+    }
+    else{
+        printf("Infelizmente! Voce perdeu!\n");
+    }
 }
